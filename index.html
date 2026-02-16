@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Мой Математический Бот</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+#chat {
+    width: 300px;
+    height: 300px;
+    border: 1px solid white;
+    margin: 20px auto;
+    padding: 10px;
+    overflow-y: auto;
+}
+input {
+    width: 200px;
+    padding: 5px;
+}
+button {
+    padding: 5px 10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🤖 Мой Математический Бот</h2>
+
+<div id="chat"></div>
+
+<input type="text" id="userInput" placeholder="Напиши пример или привет">
+<button onclick="sendMessage()">Отправить</button>
+
+<script>
+function botReply(message) {
+    let text = message.toLowerCase();
+
+    if (text.includes("привет")) {
+        return "Привет 👋 Я математический бот!";
+    }
+    if (text.includes("пока")) {
+        return "Пока 👋 Удачи в математике!";
+    }
+
+    try {
+        let result = math.evaluate(message);
+        return "Ответ: " + result;
+    } 
+    catch {
+        return "Напиши математический пример 😎";
+    }
+}
+
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let chat = document.getElementById("chat");
+
+    let userText = input.value;
+    if (userText === "") return;
+
+    chat.innerHTML += "<p><b>Ты:</b> " + userText + "</p>";
+    let reply = botReply(userText);
+    chat.innerHTML += "<p><b>Бот:</b> " + reply + "</p>";
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
